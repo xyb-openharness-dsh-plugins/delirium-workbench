@@ -1,0 +1,72 @@
+{
+  "topic": "delirium / acute altered mental status (CX-010 · CAM / Nu-DESC / RASS / Reversible Causes / Non-pharmacological Orientation)",
+  "year": "2026",
+  "snapshotDate": "2026-11-28",
+  "tool": "unified-trial-mcp @ /Users/qinxiaoqiang/Downloads/unified_search_trials/dist/src/cli/main.js",
+  "queries": [
+    {
+      "keyword": "delirium cancer OR oncology delirium",
+      "note": "肿瘤相关谵妄核心英文标准名"
+    },
+    {
+      "keyword": "postoperative delirium OR ICU delirium",
+      "note": "术后及 ICU 急性谵妄"
+    },
+    {
+      "keyword": "hypoactive delirium OR palliative delirium",
+      "note": "淡漠型/活动抑制型与姑息照护谵妄"
+    },
+    {
+      "keyword": "delirium non-pharmacological OR haloperidol olanzapine",
+      "note": "非药物定向干预及氟哌啶醇/奥氮平对症干预"
+    },
+    {
+      "keyword": "谵妄",
+      "note": "中文标准名"
+    }
+  ],
+  "perSourceLimit": 25,
+  "recordCount": 91,
+  "relevantCount": 37,
+  "dbCount": 91,
+  "sourceStatusRows": 35,
+  "channels": [
+    {
+      "sourceId": "chinadrugtrials",
+      "state": "NEEDS_SETUP"
+    },
+    {
+      "sourceId": "xyb_chinadrugtrials_archive",
+      "state": "NEEDS_SETUP"
+    },
+    {
+      "sourceId": "chictr_online",
+      "state": "FAILED"
+    },
+    {
+      "sourceId": "chictr_pancreatic_archive",
+      "state": "NEEDS_SETUP"
+    },
+    {
+      "sourceId": "ctv",
+      "state": "SUCCESS"
+    },
+    {
+      "sourceId": "ictrp",
+      "state": "NEEDS_SETUP"
+    }
+  ],
+  "honesty": {
+    "offlineCorpora": "仅记录真实 MCP 在线通道终态，FAILED/TIMEOUT 不计入已查过",
+    "statusWording": "登记 ≠ 有效 ≠ 安全 ≠ 可入组；状态一律\"登记状态，未核实\"",
+    "mergeRule": "仅同一登记号（NCT/ChiCTR/CDE 等）合并，其余并排保留来源"
+  },
+  "files": {
+    "trials-2026.jsonl": {
+      "sha256": "b87edee48ea289077cfe4dedf69fdfe2065e212aecd7735e81e61443e2060c2f"
+    },
+    "delirium_trials_2026.sqlite": {
+      "sha256": "107efc122ef7f43defd9638c5f91b431b027e1eb3e02493e61eb22d7603e33a9"
+    }
+  }
+}

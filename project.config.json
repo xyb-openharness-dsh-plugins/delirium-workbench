@@ -1,0 +1,18 @@
+{
+  "packageName": "@xyb-community/delirium-workbench",
+  "title": "小清神宝工作台 · 谵妄/急性意识改变",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/delirium-workbench",
+  "description": "面向肿瘤住院、ICU 及晚期照护患者的 CAM/Nu-DESC/RASS 客观意识波动记录、可逆器质诱因排查与非药物定向支持工作台（CX-010）",
+  "slug": "delirium",
+  "targetUsers": "肿瘤内科/ICU/外科术后及姑息照护患者、陪护家属及医护团队",
+  "scenario": "急性意识与注意力波动（含活动亢进型、淡漠型与混合型）客观事实梳理、可逆性代谢/低氧/药物蓄积诱因排查及非药物昼夜节律定向干预",
+  "completion": "完成 SpO2/Glu/Na+/Ca/血氨/CRP 与 Nu-DESC/发作频次离散节点追踪、3 条治疗泳道联动、双合成患者切换、临床试验健康受试者硬性排除及视觉双门禁验收",
+  "coreFlow": [
+    "CAM 四要素与 Nu-DESC/RASS 客观事实记录（区分亢进型与淡漠型表现，不作自动精神科诊断）",
+    "可逆器质诱因（低氧、低血糖、高钙血症、低钠、肝肾脑病、阿片/苯二氮䓬/抗胆碱药蓄积）一图秀追踪与双安全红线提示",
+    "非药物环境定向干预优先、可逆诱因纠正与短期小剂量对症药物治疗泳道联动管理",
+    "临床试验登记字段粗筛与主诊沟通清单"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.65
+}

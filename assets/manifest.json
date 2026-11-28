@@ -1,0 +1,119 @@
+{
+  "assets": [
+    {
+      "path": "brand/xyb-logo.png",
+      "source": "community-provided brand reference; original local path omitted",
+      "sha256": "e7bf8431f3838aac9b790ebe4893c7941f86fd60aaff6caa79dc67d9baa69a58",
+      "bytes": 124177,
+      "purpose": "community brand reference; not automatically displayed",
+      "licenseStatus": "owner permission must be confirmed before public redistribution"
+    },
+    {
+      "path": "tokens.css",
+      "source": "authored in this starter",
+      "purpose": "scoped semantic theme"
+    },
+    {
+      "path": "tokens.json",
+      "source": "authored in this starter",
+      "purpose": "design token reference"
+    },
+    {
+      "path": "icons/clover.svg",
+      "source": "simple vector shapes authored for this starter",
+      "purpose": "optional low-intensity decoration",
+      "sha256": "00af37e51e1e70c97f132a8ea695ad10befe58db27c51294096a19215fc07834",
+      "bytes": 510
+    },
+    {
+      "path": "icons/flower-5.svg",
+      "source": "simple vector shapes authored for this starter",
+      "purpose": "optional low-intensity decoration",
+      "sha256": "63d63eae832f38c5f720ceff07d45eae33311e0a61e40427ac91a0ba086b1922",
+      "bytes": 829
+    },
+    {
+      "path": "icons/flower-7.svg",
+      "source": "simple vector shapes authored for this starter",
+      "purpose": "optional low-intensity decoration",
+      "sha256": "4b555b08e674a3eaa889114dc87995a4f5d17d783ec5247ee6ed25a14dd7ca9e",
+      "bytes": 1015
+    },
+    {
+      "path": "patterns/page-view.js",
+      "source": "authored in this starter",
+      "purpose": "32 号整页视图的导航栈参考实现（无依赖，可直接 import）",
+      "sha256": "00a2c81f5c70cd7ca32120420316250201ad2793408e00e13a0708e58df518e0",
+      "bytes": 10620
+    },
+    {
+      "path": "patterns/page-view.css",
+      "source": "authored in this starter",
+      "purpose": "32 号整页视图的结构样式（颜色走 --pv-* 项目令牌）",
+      "sha256": "eba3a5e35a0faadb3273072f0aef28293d161292b922abd1803bad3999de5d6b",
+      "bytes": 4526
+    },
+    {
+      "path": "patterns/disease-primer.js",
+      "source": "authored in this starter",
+      "purpose": "36 号疾病概要（「?」入口）的整页视图实现：无依赖经典脚本，open=pushState / close=history.back()",
+      "sha256": "3199249e3afb9d541c2bf88ac1a93f138fecf81b21fc9d002324b58005a79b6c",
+      "bytes": 14168
+    },
+    {
+      "path": "patterns/disease-primer.css",
+      "source": "authored in this starter",
+      "purpose": "36 号疾病概要的结构样式（颜色走项目令牌 + 兜底，不改结构）",
+      "sha256": "7acac71973eac8c311e9b311b00de0ae9d40d2d1150f95b6ece8795b4a264deb",
+      "bytes": 7716
+    },
+    {
+      "path": "tokens.healing-paper.json",
+      "source": "authored in this starter; verified style preset from squamous-cell-skin-cancer-workbench 0.2.0-rc.5 (user-confirmed 2026-11-21; WCAG 2.2 AA & Viz upgrade 2026-11-22)",
+      "sha256": "9266ed0b4d908f7bd1c26fb6b63e16c86d9e52ad39e9e09b1ce23c7693233426",
+      "bytes": 3832
+    },
+    {
+      "path": "tokens.healing-paper.css",
+      "source": "authored in this starter; opt-in theme overlay for healing-paper style type",
+      "sha256": "ca4e7c459d09a5c9e24504c169f7b84c7dbf0796b81a5c37e1d6dc98381558fc",
+      "bytes": 3730
+    },
+    {
+      "path": "tokens.clinical-sage.json",
+      "source": "authored in this starter; official archetype for acute/bleeding/cardiovascular/hematology workbenches (WCAG 2.2 AA)",
+      "sha256": "a93e0ba84358d3d50095c3aa33915e66bab45938670d81e70729ab05b2a66314",
+      "bytes": 3835
+    },
+    {
+      "path": "tokens.clinical-sage.css",
+      "source": "authored in this starter; opt-in theme overlay for clinical-sage style type",
+      "sha256": "23d4a40d45e252037a9c7475dc9f22d65eadd4b0b24ee46f5cda36c3b651cb20",
+      "bytes": 2624
+    },
+    {
+      "path": "tokens.dawn-clarity.json",
+      "source": "authored in this starter; official archetype for elderly & visual impairment (WCAG 2.2 AAA high contrast & 48px touch targets)",
+      "sha256": "1ce8316bc03e5d2b172c955aec4b5d9231452f5869b94e45d9f68ab9722a5453",
+      "bytes": 4136
+    },
+    {
+      "path": "tokens.dawn-clarity.css",
+      "source": "authored in this starter; opt-in theme overlay for dawn-clarity style type",
+      "sha256": "e8c0cb0281e98e4e4690b965b6a28f0d9f53992f7c919a44d49419b62f69c1c3",
+      "bytes": 3255
+    },
+    {
+      "path": "patterns/buttons-pill-system.css",
+      "source": "authored in this starter; three-tier pill button pattern + data-variant effects",
+      "sha256": "7550c1940344c05cfcfcab323ce98527c7fd23335c44d99cc78416294ddeb60c",
+      "bytes": 5981
+    },
+    {
+      "path": "patterns/style-picker.js",
+      "source": "authored in this starter; in-page style preview picker (three archetypes + button variants A-F + paper twilight + tones)",
+      "sha256": "c86401621766e77f3796d854d00ce7dd4a4e20cb0e5a1ff1723c8a8d1db38ec3",
+      "bytes": 6596
+    }
+  ]
+}

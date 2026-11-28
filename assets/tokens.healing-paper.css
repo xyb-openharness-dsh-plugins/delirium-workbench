@@ -1,0 +1,68 @@
+/* 风格类型「治愈暖纸 Healing Paper」· 覆盖层（opt-in）
+ * 来源：squamous-cell-skin-cancer-workbench 0.2.0-rc.5（2026-11-21 用户确认保留；2026-11-22 升级 WCAG 2.2 AA 对比度与 Viz 令牌）。
+ * 用法：init 生成的项目在业务根元素同时挂 .wb-{slug} 与本类（或把值并进项目 :root）：
+ *   <main class="wb-myslug wb-healing-paper">
+ * 主基因=吉卜力手绘亲和（治愈），辅基因=瑞士平面（信息骨架）；
+ * 阴影一律暖色（禁纯黑灰）；标题衬线做手作人文感；图表暖四色。
+ * 配套按钮配方：assets/patterns/buttons-pill-system.css
+ */
+:root, .wb-healing-paper, :root[data-theme="healing-paper"] {
+  --wb-paper: #faf7f0; --wb-surface: #fffdf9; --wb-ink: #4a4238;
+  --wb-muted: #6e6456; /* WCAG 2.2 AA 级对比度 4.7:1（底色 #faf7f0） */
+  --wb-line: #e7dfcf; --wb-mint: #f3eee3;
+  --wb-mint-ink: #2f5d40; --wb-action: #4a7c59; --wb-action-ink: #ffffff;
+  --wb-pink: #f7e8dd; --wb-blue: #eaf2f6; --wb-yellow: #f7f0dd;
+  --wb-radius: 16px; --wb-gap: 14px; --wb-group-gap: 24px;
+
+  /* 医疗图表 Viz 语义令牌 */
+  --wb-viz-band-normal: rgba(74, 124, 89, .08);
+  --wb-viz-marker-abnormal: #b3572f;
+  --wb-viz-event-infusion: #6aa5c9;
+  --wb-viz-event-bleed: rgba(179, 87, 47, .14);
+
+  /* DTCG Level 2 Semantic System Tokens */
+  --xyb-sys-bg-canvas: var(--wb-paper);
+  --xyb-sys-bg-surface: var(--wb-surface);
+  --xyb-sys-text-primary: var(--wb-ink);
+  --xyb-sys-text-secondary: var(--wb-muted);
+  --xyb-sys-border-subtle: var(--wb-line);
+  --xyb-sys-action-primary: var(--wb-action);
+  --xyb-sys-action-on-primary: var(--wb-action-ink);
+}
+.wb-healing-paper h1, .wb-healing-paper h2, .wb-healing-paper h3,
+:root[data-theme="healing-paper"] h1, :root[data-theme="healing-paper"] h2, :root[data-theme="healing-paper"] h3 {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* —— 色调变体（html[data-tone]；默认暖纸=无属性。风格预览选择器的色调组切换） —— */
+:root[data-tone="mint"] {
+  --page: #f2f8f3; --surface: #fcfffd; --soft: #e4f1e7; --soft-deep: #d5e7da;
+  --ink: #2e3d33; --muted: #536959; --line: #cfe0d4;
+  --wb-paper: #f2f8f3; --wb-surface: #fcfffd; --wb-ink: #2e3d33; --wb-muted: #536959;
+  --wb-line: #cfe0d4; --wb-mint: #e4f1e7; --wb-mint-ink: #2c5f42; --wb-action: #3e8058;
+}
+:root[data-tone="rose"] {
+  --page: #fbf3f5; --surface: #fffcfd; --soft: #f7e9ec; --soft-deep: #efd9de;
+  --ink: #463a3f; --muted: #745f68; --line: #ecd6db;
+  --wb-paper: #fbf3f5; --wb-surface: #fffcfd; --wb-ink: #463a3f; --wb-muted: #745f68;
+  --wb-line: #ecd6db; --wb-mint: #f7e9ec; --wb-mint-ink: #8a3f55; --wb-action: #b0576f;
+}
+:root[data-tone="lilac"] {
+  --page: #f8f6fb; --surface: #fefcfe; --soft: #efeaf6; --soft-deep: #e2dbf0;
+  --ink: #3a3444; --muted: #675c78; --line: #ded5ec;
+  --wb-paper: #f8f6fb; --wb-surface: #fefcfe; --wb-ink: #3a3444; --wb-muted: #675c78;
+  --wb-line: #ded5ec; --wb-mint: #efeaf6; --wb-mint-ink: #5d4380; --wb-action: #7d5ba6;
+}
+
+/* —— 低照度病房护眼暗纸模式（Paper Twilight） —— */
+:root[data-twilight="true"], :root[data-theme="dark"] {
+  --wb-paper: #18191a; --wb-surface: #222527; --wb-ink: #e3ded6;
+  --wb-muted: #9c9488; --wb-line: #2e3336; --wb-mint: #2b2e31;
+  --wb-mint-ink: #7cb893; --wb-action: #5ea37d; --wb-action-ink: #ffffff;
+  --wb-radius: 16px; --wb-gap: 14px; --wb-group-gap: 24px;
+  --page: #18191a; --surface: #222527; --ink: #e3ded6; --muted: #9c9488; --line: #2e3336;
+  --wb-viz-band-normal: rgba(94, 163, 125, .15);
+  --wb-viz-marker-abnormal: #d97757;
+  --wb-viz-event-infusion: #8ecae6;
+  --wb-viz-event-bleed: rgba(217, 119, 87, .22);
+}

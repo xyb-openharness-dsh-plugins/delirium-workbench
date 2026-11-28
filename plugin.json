@@ -1,0 +1,34 @@
+{
+  "id": "delirium-main",
+  "name": "@xyb-community/delirium-workbench",
+  "version": "0.1.0",
+  "displayName": "小清神宝（DeliriumPal）· 谵妄/急性意识改变工作台",
+  "slug": "delirium",
+  "diseaseCode": "CX-010",
+  "description": "面向肿瘤住院、ICU 及晚期照护患者的 CAM/Nu-DESC/RASS 客观意识波动记录、可逆器质诱因排查、双安全红线监测与非药物定向干预工作台",
+  "entry": {
+    "server": "./dsh/index.js",
+    "client": "./lib/client.js",
+    "patch": "./cordis.patch.yml",
+    "ui": "/delirium/",
+    "apiBase": "/api/delirium"
+  },
+  "layout": {
+    "customFrame": true,
+    "businessSide": "left",
+    "businessWidth": 0.65
+  },
+  "capabilities": [
+    "bootstrap",
+    "health",
+    "write",
+    "data-root",
+    "trials",
+    "mineru"
+  ],
+  "safetyRedLines": [
+    "急性意识改变须先排查可逆性器质诱因（低氧、低血糖、高钙血症、低钠、肝肾脑病、感染、阿片/苯二氮䓬/抗胆碱药蓄积），严禁将淡漠型谵妄漏判为普通疲乏或抑郁",
+    "非药物环境定向干预优先，严禁照护者自行加用镇静安眠药（如苯二氮䓬类可加重非酒精戒断性谵妄）或不当物理约束"
+  ],
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/delirium-workbench"
+}
