@@ -13,10 +13,11 @@ import {
   extractWithMineru
 } from './mineru.js';
 import { extractObservationCandidates } from './extract.js';
+import { writeJsonFact, readSubjectExtras, normalizeEmergencyHospitals, normalizeScoreInputs, EMERGENCY_HOSPITALS_KEY, UNIFIED_SCORE_KEY } from '../lib/db.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-export const ENTRY_KINDS = ['workup', 'lab', 'treatment', 'question', 'hospital', 'report', 'doc', 'mind'];
+export const ENTRY_KINDS = ['workup', 'lab', 'treatment', 'question', 'hospital', 'report', 'doc', 'mind', 'emergency_hospitals', 'unified_score'];
 
 export class Workbench {
   constructor({ root, dbPath, tokenFile, env } = {}) {
@@ -119,7 +120,33 @@ export class Workbench {
         .run(profileKey, data.kind || 'feel', data.role || '照护者', data.date || today, data.text || '', data.impact || '', data.is_private ? 1 : 0);
       return { ok: true, id: synthId('mind', res.lastInsertRowid) };
     }
+    if (kind === 'emergency_hospitals') {
+      const hospitals = normalizeEmergencyHospitals(data.hospitals);
+      writeJsonFact(this.db, profileKey, EMERGENCY_HOSPITALS_KEY, hospitals, 'user');
+      return { ok: true, hospitals };
+    }
+    if (kind === 'unified_score') {
+      const inputs = normalizeScoreInputs({ ...(data.inputs || {}), savedAt: data.inputs?.savedAt || today });
+      writeJsonFact(this.db, profileKey, UNIFIED_SCORE_KEY, inputs, 'user');
+      const savedLabs = [];
+      for (const l of Array.isArray(data.labsToSave) ? data.labsToSave : []) {
+        const code = String(l.code || '');
+        const val = Number(l.value);
+        const def = this.db.prepare('SELECT unit, ref_range FROM metric_defs WHERE code = ?').get(code);
+        if (!def || !Number.isFinite(val)) continue;
+        const res = this.db.prepare(`INSERT INTO lab_results (profile_key, code, value, unit, measured_on, org, method, ref_range, drug_note, source, is_private) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`)
+          .run(profileKey, code, val, def.unit || '', l.date || today, '统一评分', '同源评分录入', def.ref_range || '', '', '统一评分保存');
+        savedLabs.push({ id: synthId('lab', res.lastInsertRowid), code, value: val });
+      }
+      return { ok: true, inputs, savedLabs };
+    }
     throw new Error(`不支持的记录类型: ${kind}`);
+  }
+
+  readSubject(profileKey) {
+    const s = this.db.prepare('SELECT profile_key AS profileKey, name, tag, is_demo FROM subjects WHERE profile_key = ?').get(profileKey);
+    if (!s) return null;
+    return { ...s, ...readSubjectExtras(this.db, profileKey) };
   }
 
   setPrivacy(profileKey, kind, id, isPrivate) {

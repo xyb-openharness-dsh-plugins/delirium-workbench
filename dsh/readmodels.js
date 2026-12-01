@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { readSubjectExtras, JSON_FACT_KEYS } from '../lib/db.mjs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openTrialSnapshotDb } from './store.js';
@@ -83,7 +84,8 @@ export function readBootstrap(db, rootDir = ROOT) {
     const pk = s.profile_key;
     const facts = db.prepare('SELECT fact_key, fact_value FROM profile_facts WHERE profile_key = ? ORDER BY rowid').all(pk);
     const meta = JSON.parse(s.meta_json || '{}');
-    for (const f of facts) meta[f.fact_key] = f.fact_value;
+    for (const f of facts) { if (!JSON_FACT_KEYS.includes(f.fact_key)) meta[f.fact_key] = f.fact_value; }
+    const extras = readSubjectExtras(db, pk);
 
     const workups = db.prepare('SELECT rowid, recorded_on AS date, category, title, cam_elements, rass_note, motor_pattern, trigger_factor, medication_review, result_summary AS result, status_label AS status, source FROM delirium_workups WHERE profile_key = ? ORDER BY rowid DESC').all(pk)
       .map((r) => ({ ...r, id: synthId('workup', r.rowid) }));
@@ -120,7 +122,9 @@ export function readBootstrap(db, rootDir = ROOT) {
       docs,
       mind,
       journal: mind,
-      savedTrials
+      savedTrials,
+      emergencyHospitals: extras.emergencyHospitals,
+      scoreInputs: extras.scoreInputs
     };
   }
 

@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/delirium-workbench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向肿瘤住院、ICU 及晚期照护患者的 CAM/Nu-DESC/RASS 意识波动客观梳理、可逆器质诱因排查与非药物定向支持工作台（CX-010）",
   "private": true,
   "type": "module",

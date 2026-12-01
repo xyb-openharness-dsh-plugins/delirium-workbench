@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { writeJsonFact, normalizeEmergencyHospitals, normalizeScoreInputs, EMERGENCY_HOSPITALS_KEY, UNIFIED_SCORE_KEY } from '../lib/db.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -40,6 +41,12 @@ export function seedDemoIfEmpty(db) {
         db.prepare(`INSERT OR IGNORE INTO profile_facts (profile_key, fact_key, fact_value, confirmed, source) VALUES (?, ?, ?, 1, 'demo')`)
           .run(p.profileKey, fk, String(meta[fk]));
       }
+    }
+    if (Array.isArray(p.emergencyHospitals)) {
+      writeJsonFact(db, p.profileKey, EMERGENCY_HOSPITALS_KEY, normalizeEmergencyHospitals(p.emergencyHospitals), 'demo');
+    }
+    if (p.scoreInputs) {
+      writeJsonFact(db, p.profileKey, UNIFIED_SCORE_KEY, normalizeScoreInputs(p.scoreInputs), 'demo');
     }
     for (const w of p.workups || []) {
       db.prepare(`INSERT INTO delirium_workups (profile_key, recorded_on, category, title, cam_elements, rass_note, motor_pattern, trigger_factor, medication_review, result_summary, status_label, source, is_private) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`)

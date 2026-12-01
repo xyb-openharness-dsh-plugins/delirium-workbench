@@ -3,8 +3,8 @@
   'use strict';
 
   var APP_INFO = {
-    version: 'v0.1.0',
-    build: '2026-11-28',
+    version: 'v0.2.0',
+    build: '2026-12-01',
     notice: '演示数据（合成示例）· 仅做第①层客观事实梳理与第②层患者向解释 · 不作精神科诊断，不替代临床医生评估与处方'
   };
 
@@ -276,6 +276,13 @@
         { id: 'qa-2', date: '2026-11-02', text: '更换芬太尼透皮贴后若突发爆发性骨痛，安全解救方案是什么？哪些止痛/助眠药属于绝对禁碰清单？', answered: false, is_private: false },
         { id: 'qa-3', date: '2026-11-02', text: '出院居家期间如果傍晚再次出现认错人或白日突然异常嗜睡，第一时间需要急查哪些项目？', answered: false, is_private: false }
       ],
+      emergencyHospitals: [
+        { id: 'eha-1', group: 'neuro_er', rank: 1, name: '市第一人民医院急诊科（示例）', dept: '急诊神经内科 + 放射科', doctor: '王医生（示例）', phone: '120 / 急诊分诊台', distance: '4.2 km', capability: '24h 头颅 CT/MRI、腰穿脑脊液、卒中/癫痫绿色通道', capabilityVerified: true, isPrimary: true, note: '新发局灶体征、抽搐或疑脑膜炎首选' },
+        { id: 'eha-2', group: 'neuro_er', rank: 2, name: '省肿瘤医院急诊（示例）', dept: '急诊 + 神经肿瘤', doctor: '', phone: '急诊分诊台', distance: '11 km', capability: '头颅增强 MRI、脑转移脱水与放疗评估', capabilityVerified: false, isPrimary: false, note: '待电话确认夜间 MRI 是否开放' },
+        { id: 'eha-3', group: 'onc_metabolic', rank: 1, name: '三甲医院肿瘤内科与姑息支持联合病房（示例）', dept: '肿瘤内科', doctor: '李主任（示例）', phone: '病区护士站', distance: '6 km', capability: '高钙血症水化 + 双膦酸盐/地舒单抗、阿片轮换、感染与电解质纠正', capabilityVerified: true, isPrimary: true, note: '主诊 MDT，熟悉既往高钙与吗啡蓄积史' },
+        { id: 'eha-4', group: 'psych_palliative', rank: 1, name: '三甲医院心理精神科会诊 + 安宁疗护病区（示例）', dept: '精神心理科 / 安宁疗护', doctor: '周医生（示例）', phone: '会诊中心', distance: '6 km', capability: '谵妄会诊、短期抗精神病药心电监护、终末期躁动安宁照护', capabilityVerified: true, isPrimary: true, note: '严重激越或终末期谵妄时联系' }
+      ],
+      scoreInputs: { cam_acute: 1, cam_inattention: 1, cam_disorganized: 1, cam_loc: 1, nd_disorientation: 2, nd_behavior: 1, nd_communication: 1, nd_illusions: 2, nd_psychomotor: 1, rass: 2, spo2: 91, ca: 3.24, na: 138, qtc: 462, savedAt: '2026-10-18' },
       hospitals: [
         { id: 'ha-1', name: '三甲医院肿瘤内科与姑息支持联合病房（示例）', role: '主诊 MDT', note: '肿瘤内科 + 姑息照护 + 临床药师联合随访' }
       ],
@@ -448,6 +455,12 @@
         { id: 'qb-1', date: '2026-11-01', text: '母亲术后恢复期出院后，后续辅助化疗期间哪些止吐药或抗过敏药含抗胆碱成分需要提前提醒医生规避？', answered: false, is_private: false },
         { id: 'qb-2', date: '2026-11-01', text: '居家复查电解质血钠的间隔周期怎么安排？如果饮食偏清淡需要留意哪些低钠早期信号？', answered: false, is_private: false }
       ],
+      emergencyHospitals: [
+        { id: 'ehb-1', group: 'neuro_er', rank: 1, name: '区中心医院急诊科（示例）', dept: '急诊 + 神经内科', doctor: '', phone: '120 / 急诊分诊台', distance: '3 km', capability: '24h 头颅 CT、急诊生化电解质', capabilityVerified: true, isPrimary: true, note: '距离最近，突发意识下降先就近排除结构性病变' },
+        { id: 'ehb-2', group: 'onc_metabolic', rank: 1, name: '胃肠外科与老年围术期康复门诊（示例）', dept: '胃肠外科 / 老年医学', doctor: '赵医生（示例）', phone: '门诊预约', distance: '8 km', capability: '术后低钠纠正、感染排查与营养支持', capabilityVerified: true, isPrimary: true, note: '术后随访中心' },
+        { id: 'ehb-3', group: 'psych_palliative', rank: 1, name: '市精神卫生中心联络会诊（示例）', dept: '联络精神科', doctor: '', phone: '会诊预约', distance: '15 km', capability: '谵妄与抑郁鉴别、淡漠型谵妄评估', capabilityVerified: false, isPrimary: false, note: '待确认是否接收外院会诊' }
+      ],
+      scoreInputs: { cam_acute: 1, cam_inattention: 1, cam_disorganized: null, cam_loc: 1, nd_disorientation: 1, nd_behavior: 0, nd_communication: 1, nd_illusions: 0, nd_psychomotor: 2, rass: -2, spo2: 96, ca: 2.28, na: 126, qtc: null, savedAt: '2026-10-15' },
       hospitals: [
         { id: 'hb-1', name: '胃肠外科与老年围术期康复门诊（示例）', role: '术后随访中心', note: '外科术后营养、电解质与认知节律随访' }
       ],
@@ -509,6 +522,44 @@
 
   var REAL_SAMPLE_TRIALS = [];
 
+  var EMERGENCY_HOSPITAL_GROUPS = [
+    { key: 'neuro_er', label: '急诊神经内科与头颅影像组', short: '神经急诊/影像', need: '24h 头颅 CT/MRI、腰穿与卒中/癫痫绿色通道' },
+    { key: 'onc_metabolic', label: '肿瘤内科代谢感染纠正组', short: '肿瘤代谢纠正', need: '高钙/低钠/低氧/感染/阿片蓄积的可逆诱因纠正能力' },
+    { key: 'psych_palliative', label: '精神心理会诊与安宁组', short: '精神会诊/安宁', need: '谵妄会诊、短期抗精神病药心电监护与终末期安宁照护' }
+  ];
+
+  var CARE_PATHWAYS = [
+    {
+      code: 'METABOLIC_REVERSAL', icon: '🧪', title: '可逆诱因纠正', sub: '低氧 / 电解质 / 感染 / 阿片蓄积',
+      linkedGroup: 'onc_metabolic', tone: 'ok',
+      when: 'CAM 阳性或 Nu-DESC ≥2 时第一步：SpO₂、血糖、血钠、校正血钙、血氨、CRP、近期新增阿片/抗胆碱/苯二氮䓬类药物逐项排查',
+      dims: { goal: '找到并纠正可逆病因（谵妄最常见且最有效的处理）', speed: '数小时–数天，随诱因纠正而改善', who: '肿瘤内科/主管医生 + 临床药师', risk: '纠正过快（如低钠快速补钠）有渗透性脱髓鞘风险，须遵医嘱', monitor: '复查电解质/血氧/感染指标；Nu-DESC 每班一次', home: '记录用药变更时间与症状起始时间，带全药盒就诊' }
+    },
+    {
+      code: 'NON_PHARM_REORIENT', icon: '🕰️', title: '非药物定向陪护', sub: '昼夜节律 / 陪护 / 防拔管跌倒',
+      linkedGroup: 'psych_palliative', tone: 'ok',
+      when: '所有谵妄患者的基础措施；淡漠型与活动亢进型均适用，与其他路径并行',
+      dims: { goal: '恢复定向、减少激越与跌倒拔管', speed: '持续执行，1–3 天可见节律改善', who: '家属/陪护 + 责任护士', risk: '几乎无药物风险；不当物理约束反而加重谵妄', monitor: '夜间睡眠、拔管/跌倒事件、RASS 每班记录', home: '大字日历时钟、眼镜助听器、日间采光夜间降噪、熟人陪伴' }
+    },
+    {
+      code: 'ACUTE_AGITATION_HALO', icon: '⚠️', title: '严重激越短期对症', sub: '低剂量氟哌啶醇 / 奥氮平 + 监护',
+      linkedGroup: 'psych_palliative', tone: 'warn',
+      when: 'RASS ≥ +3 伤人/自伤或拔管、非药物措施无效时，由医生决定短期低剂量用药；非常规预防用药',
+      dims: { goal: '短期控制危险激越、保障安全（不缩短谵妄病程）', speed: '数十分钟–数小时起效', who: '主管医生 / 精神科会诊处方', risk: 'QTc 延长、锥体外系反应、过度镇静；苯二氮䓬类可加重谵妄（酒精戒断除外）', monitor: '用药前后心电图 QTc（≥500 ms 慎用）、RASS、血压与呼吸', home: '家属严禁自行喂安眠药/镇静药；记录用药时间与反应' }
+    },
+    {
+      code: 'CNS_STRUCTURAL_ER', icon: '🧠', title: '颅内结构性急诊', sub: '脑转移 / 脑膜炎 / 卒中 → CT/MRI',
+      linkedGroup: 'neuro_er', tone: 'danger',
+      when: '新发局灶神经体征、抽搐、剧烈头痛呕吐、发热颈抵抗，或诱因纠正后仍无改善 → 即刻急诊',
+      dims: { goal: '排除并处理脑转移、出血/卒中、脑膜炎、非惊厥性癫痫持续状态', speed: '分钟–小时级，延误可致不可逆损害', who: '急诊科 + 神经内科 + 放射科（必要时神经外科/放疗）', risk: '转运途中误吸跌倒；增强造影需评估肾功能', monitor: 'GCS/瞳孔、生命体征、头颅影像与脑脊液结果', home: '拨打 120，带既往影像与用药清单，说明肿瘤病史' }
+    }
+  ];
+
+  var PATHWAY_DIMS = [
+    { key: 'goal', label: '目标' }, { key: 'speed', label: '起效/时窗' }, { key: 'who', label: '主导团队' },
+    { key: 'risk', label: '主要风险' }, { key: 'monitor', label: '监测要点' }, { key: 'home', label: '家属可做' }
+  ];
+
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -521,6 +572,9 @@
     FICTIONAL_TRIALS: FICTIONAL_TRIALS,
     REAL_SAMPLE_TRIALS: REAL_SAMPLE_TRIALS,
     SNAPSHOT_META: SNAPSHOT_META,
+    EMERGENCY_HOSPITAL_GROUPS: EMERGENCY_HOSPITAL_GROUPS,
+    CARE_PATHWAYS: CARE_PATHWAYS,
+    PATHWAY_DIMS: PATHWAY_DIMS,
     clone: clone
   };
 })(typeof window !== 'undefined' ? window : globalThis);

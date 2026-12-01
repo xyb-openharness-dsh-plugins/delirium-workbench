@@ -76,7 +76,13 @@ function transformHtml(html) {
   return out;
 }
 
+/* 版本/日期锚点：原型 APP_INFO 必须与 VERSION 一致（v0.2.0 · 2026-12-01），漏改直接报红。 */
+const RELEASE_VERSION = readFileSync(join(ROOT, 'VERSION'), 'utf8').trim();
+const RELEASE_DATE = '2026-12-01';
+
 function transformApp(js) {
+  const anchor = `var APP_INFO = { version: 'v${RELEASE_VERSION}', build: '${RELEASE_DATE}' };`;
+  if (!js.includes(anchor)) throw new Error(`migrate-public 版本锚点未命中：${anchor}`);
   return js + BOOT_BLOCK;
 }
 
